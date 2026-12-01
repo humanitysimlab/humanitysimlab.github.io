@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const EP = (n) => path.join(here, "..", "..", `ep0${n}`, "sim.js");
+const EP = (n) => path.join(here, "..", "..", `ep${String(n).padStart(2, "0")}`, "sim.js");
 const load = async (n) => import(EP(n));
 const thin = (arr, max = 120) => {
   if (arr.length <= max) return arr;
@@ -61,6 +61,11 @@ const out = {};
   const pts = A.years.map((y, i) => { c += y.sold.filter((x) => x[1] === "young").length; return [i + 1, c]; });
   const s = stats(A);
   out.ep09 = { what: "Homes bought by the 36 young workers, cumulative (the builder finished " + s.built + ")", x: "year", xMax: A.years.length, unit: "homes", points: [[0, 0], ...pts], end: `${s.toYoung}` };
+}
+{ // EP11: citizens still creating or working on their own, world B (P = NP shortcut), seed 4092, days 0–365
+  const { run, BASE } = await load(11);
+  const B = run({ seed: 4092, shortcut: true });
+  out.ep11 = { what: "Citizens still working or creating on their own after P = NP (of 60)", x: "day", xMax: BASE.days, unit: "people", points: thin(B.D.map((d) => [d.day, d.active])), end: `${B.final.active} of 60` };
 }
 
 const file = path.join(here, "..", "src", "data", "curves.json");

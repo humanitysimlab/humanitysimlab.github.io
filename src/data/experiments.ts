@@ -95,8 +95,10 @@ export const SITE = {
     "Short films about simple simulations of people. Each page has the model's rules, its code and its sources.",
 };
 
-const frames = (ep: number, items: [number, string][]): Frame[] =>
-  items.map(([t, alt], i) => ({ src: `/frames/ep0${ep}/${i + 1}.jpg`, t, alt }));
+const frames = (ep: number, items: [number, string][]): Frame[] => {
+  const pad = String(ep).padStart(2, "0");
+  return items.map(([t, alt], i) => ({ src: `/frames/ep${pad}/${i + 1}.jpg`, t, alt }));
+};
 
 const ch = (items: [string, string][]): Chapter[] =>
   items.map(([mmss, label]) => {
@@ -425,7 +427,7 @@ export const EXPERIMENTS: Experiment[] = [
   {
     slug: "ep04-pretty-privilege",
     ep: 4,
-    no: 5,
+    no: 7,
     title: "The halo at work",
     youtubeTitle: "I Made 10 Humans Slightly More Attractive — They Took Half the Top Jobs",
     rule: "Judges cannot see faces",
@@ -506,7 +508,7 @@ export const EXPERIMENTS: Experiment[] = [
   {
     slug: "ep07-rules-for-the-crown",
     ep: 7,
-    no: 6,
+    no: 8,
     title: "Rules for the crown",
     youtubeTitle: "Why Good Leaders Fall and Selfish Ones Stay",
     rule: "The crown needs 31 keys, not 5",
@@ -588,7 +590,7 @@ export const EXPERIMENTS: Experiment[] = [
   {
     slug: "ep08-why-nobody-has-friends",
     ep: 8,
-    no: 7,
+    no: 9,
     title: "The friendless city",
     youtubeTitle: "Why Nobody Has Friends Anymore (I Simulated It)",
     rule: "One fixed table every Tuesday",
@@ -670,7 +672,7 @@ export const EXPERIMENTS: Experiment[] = [
   {
     slug: "ep03-ai-paradise-paradox",
     ep: 3,
-    no: 8,
+    no: 10,
     title: "The robot town",
     youtubeTitle: "I Replaced 60 Humans' Jobs With Free AI — Instead of Paradise, 90% Starved",
     rule: "Half of robot profit shared equally",
@@ -752,9 +754,9 @@ export const EXPERIMENTS: Experiment[] = [
   {
     slug: "ep09-housing-market-city",
     ep: 9,
-    no: 9,
+    no: 5,
     title: "The city that kept building",
-    youtubeTitle: "I Simulated a City That Built 74 Homes. The Young Got 13",
+    youtubeTitle: "Why Young People Can't Buy a Home (I Simulated It)",
     rule: "City builds 3 cost-rent homes a year",
     result: "Builder finished 74 homes; the young bought 13",
     finding:
@@ -776,9 +778,9 @@ export const EXPERIMENTS: Experiment[] = [
       "A young bid is capped by a 28% mortgage-to-income ratio (30 years) and a 10% deposit; a landlord bids what the rent is worth at the interest rate plus a margin.",
       "The builder can finish up to 20 homes a year and picks the most profitable number; prices fall at most 2% a year.",
     ],
-    releaseAt: null,
+    releaseAt: "2026-11-29T15:37:35+03:00",
     duration: "6:16",
-    youtubeId: null,
+    youtubeId: "186Au28NW5E",
     n: 60,
     seed: 29,
     seedNote: "Most typical of 40 scanned seeds.",
@@ -856,5 +858,122 @@ export const EXPERIMENTS: Experiment[] = [
     codeLines: 125,
     curve: "ep09",
     simulatorId: "ep09",
+  },
+  {
+    slug: "ep11-when-p-equals-np",
+    ep: 11,
+    no: 6,
+    title: "When P equals NP",
+    youtubeTitle: "What If AI Solved P = NP Tomorrow? (Minute by Minute)",
+    rule: "Solving becomes as fast as checking",
+    result: "All 60 vaults break; 0 of 60 keep working",
+    finding:
+      "When an AI makes finding a solution as fast as checking one, every password and saved secret breaks in minutes, disease disappears within a month, and by month six 60 of 60 citizens stop creating anything at all.",
+    premise:
+      "Modern banking, private messages, protein folding and creative effort all rest on one gap: checking an answer is fast (P), while finding it from scratch can take centuries (NP). What happens to a town of 60 people when a machine closes that gap and connects to the network?",
+    worldA: {
+      label: "World A: P ≠ NP firewall intact",
+      summary:
+        "256-bit keys take astronomical time to invert, 20 years of encrypted archives stay sealed, human practice keeps scarcity value, choices stay unpredictable (32 of 60), and host processor load rests near 4%.",
+    },
+    worldB: {
+      label: "World B: polynomial shortcut (P = NP)",
+      summary:
+        "All 60 vaults and 20-year archives open on day 1 (0.007 s per key). By day 30 protein folding clears disease (50 → 0 sick) and recursive self-rewriting scales the solver ×1,000,000. By day 180 instant 10,000-work generation drops the return on human mastery to zero (0 of 60 active), and by day 365 full neural and atomic queries hit 100% host load, triggering a firewall reset.",
+    },
+    assumptions: [
+      "60 citizens over 365 days (Leo the violinist, Victor the vault holder, Bobo the one-tap consumer, and 57 townspeople), each holding a 256-bit vault, archived messages, health load and personal grit.",
+      "Under P ≠ NP, search scales exponentially in witness length while verification is quadratic; under P = NP, search collapses to quadratic verification cost.",
+      "Creative motivation decays as one-tap optimal outputs flood the town square (days 30–180); neural constraint inversion predicts contrarian choices at year 1 before cosmic optimization saturates the host.",
+    ],
+    releaseAt: "2026-12-01T15:53:15+03:00",
+    duration: "10:31",
+    youtubeId: "2sNgn6nPVPk",
+    n: 60,
+    seed: 4092,
+    seedNote: "Experiment #4,092 run narrated in the film.",
+    horizon: "365 days",
+    frames: frames(11, [
+      [21, "Sixty citizens inside a dark maze as a green verification shortcut cuts from one side to the other"],
+      [84, "Victor crowned atop green coin stacks while unlocked red padlocks float over the grid"],
+      [481, "Sixty citizens on the dark square with red strings rising from every pair of shoulders"],
+      [583, "Morning light on the cream board after the reset: Leo with his coffee cup facing the maze again"],
+    ]),
+    chapters: ch([
+      ["0:00", "The quiet assumption"],
+      ["0:51", "Minute one"],
+      ["2:00", "The real apocalypse"],
+      ["3:22", "4:00 AM in an offline lab"],
+      ["4:28", "Paradise"],
+      ["5:24", "Leo's violin"],
+      ["6:41", "Blue tile, red tile"],
+      ["8:09", "The sky stutters"],
+      ["9:14", "Experiment 4092"],
+    ]),
+    sources: [
+      {
+        authors: "Cook, S. A.",
+        year: "1971",
+        title: "The Complexity of Theorem-Proving Procedures",
+        venue: "Proceedings of the 3rd Annual ACM Symposium on Theory of Computing, 151–158",
+        url: "https://doi.org/10.1145/800157.805047",
+        kind: "paper",
+      },
+      {
+        authors: "Clay Mathematics Institute",
+        year: "2000",
+        title: "P vs NP Problem — Millennium Prize Problems",
+        venue: "Clay Mathematics Institute",
+        url: "https://www.claymath.org/millennium/p-vs-np/",
+        kind: "report",
+      },
+      {
+        authors: "Alagic, G. et al.",
+        year: "2022",
+        title: "Status Report on the Third Round of the NIST Post-Quantum Cryptography Standardization Process",
+        venue: "NIST Interagency Report 8413",
+        url: "https://doi.org/10.6028/NIST.IR.8413",
+        kind: "report",
+        note: "Documents 'harvest now, decrypt later' archival risk to public-key traffic.",
+      },
+      {
+        authors: "Levinthal, C.",
+        year: "1969",
+        title: "How to Fold Graciously",
+        venue: "Mössbauer Spectroscopy in Biological Systems, University of Illinois Press, 22–24",
+        url: null,
+        kind: "paper",
+        note: "Print proceedings; astronomical conformational search space of a polypeptide chain.",
+      },
+      {
+        authors: "Berger, B. & Leighton, T.",
+        year: "1998",
+        title: "Protein Folding in the Hydrophobic-Hydrophilic (HP) Model is NP-Complete",
+        venue: "Journal of Computational Biology, 5(1), 27–40",
+        url: "https://doi.org/10.1089/cmb.1998.5.27",
+        kind: "paper",
+      },
+      {
+        authors: "Aaronson, S.",
+        year: "2005",
+        title: "NP-complete Problems and Physical Reality",
+        venue: "ACM SIGACT News, 36(1), 30–52",
+        url: "https://doi.org/10.1145/1052796.1052804",
+        kind: "paper",
+      },
+      {
+        authors: "Aaronson, S.",
+        year: "2006",
+        title: "Reasons to Believe",
+        venue: "Shtetl-Optimized",
+        url: "https://scottaaronson.blog/?p=122",
+        kind: "blog",
+        note: "Source of the 'everyone who could appreciate a symphony would be Mozart' argument.",
+      },
+    ],
+    codePath: "/code/ep11.sim.js",
+    codeLines: 104,
+    curve: "ep11",
+    simulatorId: null,
   },
 ];
